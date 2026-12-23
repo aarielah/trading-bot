@@ -1,0 +1,11 @@
+[server]
+# Only this computer can open the dashboard. It has a kill switch and no password.
+address = "localhost"
+[browser]
+gatherUsageStats = false
+[theme]
+base = "dark"
+primaryColor = "#E8B44C"
+backgroundColor = "#101826"
+secondaryBackgroundColor = "#182236"
+textColor = "#E6EAF2"

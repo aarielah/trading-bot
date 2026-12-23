@@ -1,0 +1,53 @@
+# Percentages are written as fractions: 0.005 means 0.5%.
+
+universe:
+  # Broad ETFs by default: they are liquid and suffer far less survivorship bias
+  # than a hand-picked list of today's winning stocks.
+  symbols: [SPY, QQQ, IWM, DIA, XLK, XLF, XLV, XLE, XLI, XLP, XLY, XLU]
+  benchmark: SPY
+
+risk:
+  risk_per_trade: 0.005      # hard ceiling in code: 0.01
+  stop_atr_mult: 2.0         # stop distance = 2 x average daily range (ATR)
+  min_stop_pct: 0.02
+  max_stop_pct: 0.12         # skip trades that need a wider stop than this
+  take_profit_r: 3.0         # take profit at 3 x the amount risked
+  trail_atr_mult: 3.0        # trailing stop distance below the highest close
+  max_position_pct: 0.20
+  max_total_exposure: 0.80   # hard ceiling in code: 1.0 (no leverage)
+  max_positions: 4
+  daily_loss_limit: 0.02     # no new buys for the rest of the day
+  max_drawdown: 0.10         # emergency shutdown
+
+costs:
+  slippage_bps: 5            # 1 bps = 0.01%
+  half_spread_bps: 3
+  commission_per_share: 0.0
+  sell_fee_bps: 0.3          # rough allowance for regulatory fees
+  execution_delay_bars: 1    # signal at today's close, fill at a later open (>= 1)
+
+filters:
+  min_price: 5
+  min_avg_dollar_volume: 5000000
+  max_spread_bps: 20
+  max_quote_age_seconds: 60
+  max_chase_pct: 0.01        # skip if price ran >1% past the signal close
+  max_market_vol: 0.30       # no new trades if benchmark annualised volatility > 30%
+
+validation:
+  train_days: 504            # about 2 years
+  test_days: 126             # about 6 months
+  holdout_fraction: 0.20     # newest data, reported only, never used to choose
+  min_trades: 30
+  min_profit_factor: 1.15
+  min_sharpe: 0.5
+  max_drawdown: 0.15
+  max_age_days: 35           # re-validate monthly or the bot stops buying
+
+engine:
+  poll_seconds: 60
+  entry_window_minutes: [5, 60]   # minutes after the open when buys are allowed
+  cancel_unfilled_minutes: 10
+  history_days: 500
+  history_feed: sip          # consolidated daily history (free if >15 min old)
+  quote_feed: iex            # free real-time feed; "sip" needs a paid data plan
